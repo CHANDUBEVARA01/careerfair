@@ -11,13 +11,17 @@ const companies = [
 
 function Fair() {
   return (
-    <div>
-      <h2>Career Fair Booths</h2>
-      {companies.map((c, i) => (
-        <Booth key={i} company={c} />
-      ))}
-      <ResumeUpload />
-      <Chat />
+    <div className="p-6 space-y-8">
+      <h2 className="text-2xl font-semibold">Career Fair Booths</h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {companies.map((c, i) => (
+          <Booth key={i} company={c} />
+        ))}
+      </div>
+      <div className="flex flex-col md:flex-row md:space-x-6 space-y-6 md:space-y-0">
+        <ResumeUpload />
+        <Chat />
+      </div>
     </div>
   );
 }
