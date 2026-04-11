@@ -1,11 +1,20 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleLogin = () => {
-    alert(`Logged in with email: ${email}`);
+    if (!email || !password) {
+      setError("Please enter both email and password.");
+      return;
+    }
+
+    setError("");
+    navigate("/fair");
   };
 
   return (
@@ -25,6 +34,9 @@ function Login() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
+      {error && (
+        <p className="text-red-600 text-sm mb-3">{error}</p>
+      )}
       <button
         className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
         onClick={handleLogin}

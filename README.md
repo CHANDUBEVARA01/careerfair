@@ -68,4 +68,22 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Java Backend
+
+A Java backend has been added in `backend-java`.
+
+### Run the backend
+
+1. Open a terminal in the `backend-java` folder.
+2. Run `mvn spring-boot:run`.
+3. The server will start on `http://localhost:5000`.
+
+### API Endpoints
+
+- `POST /api/resume` — submit a resume
+- `GET /api/resumes` — list all resumes
+- `POST /api/chat` — send a chat message
+- `GET /api/chat` — get chat messages
+
 # Career-Fair
